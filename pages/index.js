@@ -8,7 +8,7 @@
  *
  * Name: Junseo Han Student ID: 130574239 Date: 2026-11-27
  *
- * Vercel App (Deployed) Link: ____________________________________________
+ * Vercel App (Deployed) Link: https://web422-a3-jade.vercel.app/
  *
  ********************************************************************************/
 
