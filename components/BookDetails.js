@@ -1,6 +1,24 @@
-import { Container, Row, Col } from "react-bootstrap";
+import { Container, Row, Col, Button } from "react-bootstrap";
+import { useState, useEffect } from "react";
+import { useAtom } from "jotai";
+import { favouritesAtom } from "@/store";
+import { addToFavourites, removeFromFavourites } from "@/lib/userData";
 
-export default function BookDetails({ book }) {
+export default function BookDetails({ book, workId, showFavouriteBtn = true }) {
+  const [favouritesList, setFavouritesList] = useAtom(favouritesAtom);
+  const [showAdded, setShowAdded] = useState(false);
+
+  useEffect(() => {
+    setShowAdded(favouritesList?.includes(workId));
+  }, [favouritesList, workId]);
+
+  async function favouritesClicked() {
+    if (showAdded) {
+      setFavouritesList(await removeFromFavourites(workId));
+    } else {
+      setFavouritesList(await addToFavourites(workId));
+    }
+  }
   return (
     <Container>
       <Row>
@@ -61,6 +79,14 @@ export default function BookDetails({ book }) {
                 </span>
               ))}
             </>
+          )}
+          {showFavouriteBtn && (
+            <Button
+              variant={showAdded ? "primary" : "outline-primary"}
+              onClick={favouritesClicked}
+            >
+              {showAdded ? "+ Favourite (added)" : "+ Favourite"}
+            </Button>
           )}
         </Col>
       </Row>
